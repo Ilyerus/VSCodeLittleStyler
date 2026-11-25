@@ -1,0 +1,35 @@
+{
+    "name": "vs-code-little-styler",
+    "displayName": "Little Styler",
+    "description": "Super simple c++ styler",
+    "version": "1.0.0",
+    "publisher": "student",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Formatters"
+    ],
+    "activationEvents": [
+        "onLanguage:cpp"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "keybindings": [
+            {
+                "command": "editor.action.formatDocument",
+                "key": "shift+alt+f",
+                "when": "editorTextFocus && editorLangId == cpp"
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.90.0",
+        "@types/node": "^26.6.10",
+        "typescript": "^7.0.2"
+    }
+}
