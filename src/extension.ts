@@ -45,13 +45,8 @@ export function activate(context: vscode.ExtensionContext) {
                     }
                     newText += text[i];
                 }
-                const fullRange = new vscode.Range(
-                    document.positionAt(0),
-                    document.positionAt(text.length)
-                );
-                return [
-                    vscode.TextEdit.replace(fullRange, newText)
-                ];
+                const fullRange = new vscode.Range(document.positionAt(0),document.positionAt(text.length));
+                return [vscode.TextEdit.replace(fullRange, newText)];
             }
         }
     );

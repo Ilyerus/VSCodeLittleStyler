@@ -1,9 +1,9 @@
 {
     "name": "vs-code-little-styler",
-    "displayName": "Little Styler",
+    "displayName": "Visual Studio Code Little Styler",
     "description": "Super simple c++ styler",
     "version": "1.0.0",
-    "publisher": "student",
+    "publisher": "Ilyerus",
     "engines": {
         "vscode": "^1.90.0"
     },
