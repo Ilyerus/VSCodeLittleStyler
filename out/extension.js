@@ -80,9 +80,7 @@ function activate(context) {
                 newText += text[i];
             }
             const fullRange = new vscode.Range(document.positionAt(0), document.positionAt(text.length));
-            return [
-                vscode.TextEdit.replace(fullRange, newText)
-            ];
+            return [vscode.TextEdit.replace(fullRange, newText)];
         }
     });
     context.subscriptions.push(formatter);
