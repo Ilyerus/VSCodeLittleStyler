@@ -1,6 +1,8 @@
 >Байрамкулов Ильяс Муратович
 >М3106
 
+>IDE: Visual Studio Code
+
 # Little Styler
 Супер простой плагин на Visual Studio Code, форматирующий текст.
 
