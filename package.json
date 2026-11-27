@@ -18,7 +18,7 @@
         "keybindings": [
             {
                 "command": "editor.action.formatDocument",
-                "key": "shift+alt+l",
+                "key": "shift+alt+f",
                 "when": "editorTextFocus && editorLangId == cpp"
             }
         ]
