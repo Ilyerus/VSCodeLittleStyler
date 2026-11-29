@@ -1,9 +1,9 @@
 {
     "name": "vs-code-little-styler",
-    "displayName": "Visual Studio Code Little Styler",
-    "description": "Super simple c++ styler",
+    "displayName": "Little Styler",
+    "description": "A simple C++ code formatter",
     "version": "1.0.0",
-    "publisher": "Ilyerus",
+    "publisher": "student",
     "engines": {
         "vscode": "^1.90.0"
     },
@@ -15,21 +15,43 @@
     ],
     "main": "./out/extension.js",
     "contributes": {
+        "commands": [
+            {
+                "command": "littleStyler.comment",
+                "title": "Little Styler: Comment"
+            },
+            {
+                "command": "littleStyler.uncomment",
+                "title": "Little Styler: Uncomment"
+            }
+        ],
         "keybindings": [
             {
                 "command": "editor.action.formatDocument",
                 "key": "shift+alt+f",
+                "when": "editorTextFocus && editorLangId == cpp"
+            },
+            {
+                "command": "littleStyler.comment",
+                "key": "ctrl+shift+c",
+                "when": "editorTextFocus && editorLangId == cpp"
+            },
+            {
+                "command": "littleStyler.uncomment",
+                "key": "ctrl+shift+x",
                 "when": "editorTextFocus && editorLangId == cpp"
             }
         ]
     },
     "scripts": {
         "compile": "tsc -p ./",
-        "watch": "tsc -watch -p ./"
+        "watch": "tsc -watch -p ./",
+        "package": "npm run compile && vsce package"
     },
     "devDependencies": {
         "@types/vscode": "^1.90.0",
         "@types/node": "^26.6.10",
-        "typescript": "^7.0.2"
+        "typescript": "^7.0.2",
+        "@vscode/vsce": "^3.6.0"
     }
 }
