@@ -3,7 +3,11 @@
     "displayName": "Little Styler",
     "description": "A simple C++ code formatter",
     "version": "1.0.0",
-    "publisher": "student",
+    "publisher": "Ilyerus",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Ilyerus/VSCodeLittleStyler.git"
+    },
     "engines": {
         "vscode": "^1.90.0"
     },

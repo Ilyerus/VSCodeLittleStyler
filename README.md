@@ -1,7 +1,8 @@
-
 # Little Styler
 
 A Visual Studio Code extension for formatting C++ source code.
+
+Repository: https://github.com/Ilyerus/VSCodeLittleStyler
 
 ## Features
 
@@ -12,14 +13,14 @@ A Visual Studio Code extension for formatting C++ source code.
 The extension supports:
 
 - formatting arithmetic and logical operators;
-- handling compound operators (`==`, `!=`, `+=`, `&&`, etc.);
+- handling compound operators (`==`, `!=`, `+=`, `-=`, `&&`, etc.);
 - handling `++` and `--`;
 - handling parentheses, square brackets, and curly braces;
 - removing unnecessary spaces;
 - removing empty lines;
-- handling single-line comments `//`;
-- handling multi-line comments `/* ... */`;
-- preserving the contents of string and character literals;
+- preserving single-line comments `//`;
+- preserving multi-line comments `/* ... */`;
+- preserving string and character literals;
 - handling preprocessor directives (`#include`, `#define`, etc.).
 
 ### Commenting
@@ -36,9 +37,9 @@ The extension removes `//` from the beginning of lines in the selected fragment.
 
 ## Limitations
 
-The extension is a simple text-based formatter and does not perform full C++ syntax analysis.
+The extension is a text-based formatter and does not perform full C++ syntax analysis.
 
-Complex C++ constructions may be formatted incorrectly, for example some expressions involving unary operators.
+Some complex C++ constructions may be formatted incorrectly, for example expressions involving unary operators or unusual syntax.
 
 The extension does not check the code for syntax errors.
 
@@ -50,22 +51,41 @@ Commenting uses `//` and does not create block comments `/* ... */`.
 
 ### Installing from VSIX
 
-1. Build the extension:
+To build the extension package, run:
 
 ```bash
 npm install
 npm run package
 ```
 
-2. A `.vsix` file will be created.
+After successful compilation, a `.vsix` file will be created in the project directory.
 
-3. Open the **Extensions** panel in Visual Studio Code.
+For example:
 
-4. Select `...` → **Install from VSIX...**.
+```text
+vs-code-little-styler-1.0.0.vsix
+```
 
+To install the extension:
+
+1. Open Visual Studio Code.
+2. Open the **Extensions** panel.
+3. Click `...` in the top-right corner.
+4. Select **Install from VSIX...**.
 5. Select the generated `.vsix` file.
+6. Reload Visual Studio Code if required.
 
-After installation, the extension can be used directly in Visual Studio Code.
+After installation, Little Styler works as a regular VS Code extension. It does not require **F5**, the **Extension Development Host**, or a running terminal.
+
+### Updating the Extension
+
+If the extension source code is changed, build a new package:
+
+```bash
+npm run package
+```
+
+Then install the new `.vsix` file using **Install from VSIX...** again.
 
 ## Building from Source
 
@@ -96,7 +116,12 @@ Visual Studio Code will open a separate **Extension Development Host** window wh
 npm run package
 ```
 
-This command creates a `.vsix` extension package that can be installed in a regular Visual Studio Code instance.
+This command:
+
+1. compiles the TypeScript source code;
+2. creates a `.vsix` extension package.
+
+The generated package can then be installed in a regular Visual Studio Code instance.
 
 ## Architecture
 
@@ -115,7 +140,7 @@ It processes the source code character by character and determines whether the c
 - a multi-line comment;
 - a preprocessor directive.
 
-The corresponding processing rules are applied depending on the type of fragment.
+The corresponding formatting rules are applied depending on the type of fragment.
 
 ### `commentText()`
 
@@ -135,7 +160,7 @@ It:
 - registers comment and uncomment commands;
 - adds the commands to the extension subscriptions.
 
-### VS Code API
+## VS Code API
 
 The extension uses the following Visual Studio Code API features:
 
@@ -166,3 +191,9 @@ vs-code-little-styler/
 | Format document | `Shift + Alt + F` |
 | Comment selection | `Ctrl + Shift + C` |
 | Uncomment selection | `Ctrl + Shift + X` |
+
+## Repository
+
+The source code is available on GitHub:
+
+https://github.com/Ilyerus/VSCodeLittleStyler.git

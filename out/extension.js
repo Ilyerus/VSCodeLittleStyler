@@ -33,6 +33,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.activate = activate;
+exports.deactivate = deactivate;
 const vscode = __importStar(require("vscode"));
 function formatText(text) {
     let result = '';
@@ -171,105 +173,105 @@ function formatText(text) {
             }
             else {
                 result += ' - ';
-                i++;
-                continue;
             }
-            if (c === '(' || c === '[') {
-                result = result.trimEnd();
-                result += c;
-                i++;
-                continue;
-            }
-            if (c === ')' || c === ']') {
-                result = result.trimEnd();
-                result += c;
-                i++;
-                continue;
-            }
-            if (c === '{') {
-                result = result.trimEnd();
-                result += ' {';
-                i++;
-                continue;
-            }
-            if (c === '}') {
-                result = result.trimEnd();
-                result += '}';
-                i++;
-                continue;
-            }
+            i++;
+            continue;
+        }
+        if (c === '(' || c === '[') {
+            result = result.trimEnd();
             result += c;
             i++;
+            continue;
         }
-        return result
-            .split('\n')
-            .map(line => line.trimEnd())
-            .filter(line => line.trim() !== '')
-            .join('\n');
+        if (c === ')' || c === ']') {
+            result = result.trimEnd();
+            result += c;
+            i++;
+            continue;
+        }
+        if (c === '{') {
+            result = result.trimEnd();
+            result += ' {';
+            i++;
+            continue;
+        }
+        if (c === '}') {
+            result = result.trimEnd();
+            result += '}';
+            i++;
+            continue;
+        }
+        result += c;
+        i++;
     }
-    function commentText(text) {
-        const lines = text.split('\n');
-        return lines
-            .map(line => {
-            if (line.trim() === '') {
-                return line;
-            }
-            const spaces = line.length - line.trimStart().length;
-            return line.slice(0, spaces) + '// ' + line.slice(spaces);
-        })
-            .join('\n');
-    }
-    function uncommentText(text) {
-        const lines = text.split('\n');
-        return lines
-            .map(line => {
-            const match = line.match(/^(\s*)\/\/ ?/);
-            if (match) {
-                return match[1] + line.slice(match[0].length);
-            }
-            return line;
-        })
-            .join('\n');
-    }
-    export function activate(context) {
-        const formatter = vscode.languages.registerDocumentFormattingEditProvider({
-            language: 'cpp'
-        }, {
-            provideDocumentFormattingEdits(document) {
-                const text = document.getText();
-                const newText = formatText(text);
-                const fullRange = new vscode.Range(document.positionAt(0), document.positionAt(text.length));
-                return [
-                    vscode.TextEdit.replace(fullRange, newText)
-                ];
-            }
-        });
-        const comment = vscode.commands.registerCommand('littleStyler.comment', () => {
-            const editor = vscode.window.activeTextEditor;
-            if (!editor) {
-                return;
-            }
-            const selection = editor.selection;
-            const text = editor.document.getText(selection);
-            const newText = commentText(text);
-            editor.edit(editBuilder => {
-                editBuilder.replace(selection, newText);
-            });
-        });
-        const uncomment = vscode.commands.registerCommand('littleStyler.uncomment', () => {
-            const editor = vscode.window.activeTextEditor;
-            if (!editor) {
-                return;
-            }
-            const selection = editor.selection;
-            const text = editor.document.getText(selection);
-            const newText = uncommentText(text);
-            editor.edit(editBuilder => {
-                editBuilder.replace(selection, newText);
-            });
-        });
-        context.subscriptions.push(formatter, comment, uncomment);
-    }
-    export function deactivate() { }
+    return result
+        .split('\n')
+        .map(line => line.trimEnd())
+        .filter(line => line.trim() !== '')
+        .join('\n');
 }
+function commentText(text) {
+    const lines = text.split('\n');
+    return lines
+        .map(line => {
+        if (line.trim() === '') {
+            return line;
+        }
+        const spaces = line.length - line.trimStart().length;
+        return line.slice(0, spaces) + '// ' + line.slice(spaces);
+    })
+        .join('\n');
+}
+function uncommentText(text) {
+    const lines = text.split('\n');
+    return lines
+        .map(line => {
+        const match = line.match(/^(\s*)\/\/ ?/);
+        if (match) {
+            return match[1] + line.slice(match[0].length);
+        }
+        return line;
+    })
+        .join('\n');
+}
+function activate(context) {
+    const formatter = vscode.languages.registerDocumentFormattingEditProvider({
+        language: 'cpp'
+    }, {
+        provideDocumentFormattingEdits(document) {
+            const text = document.getText();
+            const newText = formatText(text);
+            const fullRange = new vscode.Range(document.positionAt(0), document.positionAt(text.length));
+            return [
+                vscode.TextEdit.replace(fullRange, newText)
+            ];
+        }
+    });
+    const comment = vscode.commands.registerCommand('littleStyler.comment', () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+            return;
+        }
+        const selection = editor.selection;
+        const text = editor.document.getText(selection);
+        const newText = commentText(text);
+        editor.edit(editBuilder => {
+            editBuilder.replace(selection, newText);
+        });
+    });
+    const uncomment = vscode.commands.registerCommand('littleStyler.uncomment', () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+            return;
+        }
+        const selection = editor.selection;
+        const text = editor.document.getText(selection);
+        const newText = uncommentText(text);
+        editor.edit(editBuilder => {
+            editBuilder.replace(selection, newText);
+        });
+    });
+    context.subscriptions.push(formatter, comment, uncomment);
+}
+function deactivate() { }
 //# sourceMappingURL=extension.js.map
